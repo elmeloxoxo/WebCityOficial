@@ -1,166 +1,101 @@
 import type { Metadata, Viewport } from "next";
-import { DM_Sans, Plus_Jakarta_Sans } from "next/font/google";
-
-import { SiteFooter } from "@/components/site-footer";
-import { SiteHeader } from "@/components/site-header";
-import { AmbientTexture } from "@/components/ambient-texture";
-import { site } from "@/lib/site";
-
+import "@fontsource-variable/sora";
+import "@fontsource-variable/manrope";
+import "@fontsource-variable/jetbrains-mono";
 import "./globals.css";
-
-const displayFont = Plus_Jakarta_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700", "800"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const bodyFont = DM_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-body",
-  display: "swap",
-});
+import { QuoteProvider } from "@/components/quote/QuoteProvider";
+import { ThemeProvider, themeInitScript } from "@/components/theme/ThemeProvider";
+import { ScrollProgress } from "@/components/ui/ScrollProgress";
+import { Navbar } from "@/components/site/Navbar";
+import { Footer } from "@/components/site/Footer";
+import { siteConfig } from "@/lib/site";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(site.url),
   title: {
-    default: "WebCity · Diseño web y apps móviles desde Iquitos",
+    default: "WebCity — Transformamos ideas en soluciones digitales",
     template: "%s · WebCity",
   },
-  description: site.description,
-  applicationName: site.name,
-  authors: [{ name: "WebCity", url: site.url }],
-  creator: "WebCity",
-  publisher: "WebCity",
+  description:
+    "WebCity es una startup tecnológica peruana que crea sitios web, apps, tiendas online y sistemas a medida para negocios que quieren crecer. Solicita tu cotización.",
   keywords: [
-    "diseño web Iquitos",
-    "desarrollo de páginas web Iquitos",
-    "aplicaciones móviles Iquitos",
-    "agencia digital Loreto",
+    "desarrollo web",
+    "apps móviles",
+    "sistemas a medida",
+    "tiendas online",
+    "reservas online",
     "WebCity",
-    "UNAP",
-    "FISI",
-    "transformación digital Amazonía",
+    "Perú",
   ],
-  alternates: { canonical: "/" },
+  authors: [{ name: "WebCity" }],
+  creator: "WebCity",
   openGraph: {
     type: "website",
-    locale: site.locale,
-    url: site.url,
-    siteName: site.name,
-    title: "WebCity · Diseño web y apps móviles desde Iquitos",
-    description: site.shortDescription,
-    images: [
-      {
-        url: "/opengraph-image.png",
-        width: 1200,
-        height: 630,
-        alt: "WebCity — estudio digital de Iquitos",
-      },
-    ],
+    locale: "es_PE",
+    siteName: "WebCity",
+    title: "WebCity — Transformamos ideas en soluciones que impulsan el futuro",
+    description:
+      "Sitios web, apps, tiendas online y sistemas a medida. Convertimos procesos manuales en herramientas simples para tu negocio.",
   },
   twitter: {
     card: "summary_large_image",
-    title: "WebCity · Diseño web y apps móviles desde Iquitos",
-    description: site.shortDescription,
-    images: ["/opengraph-image.png"],
+    title: "WebCity — Soluciones web y conectividad",
+    description:
+      "Diseñamos y construimos experiencias digitales que trabajan por tu negocio.",
   },
   robots: {
     index: true,
     follow: true,
-    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
-  category: "technology",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b1e34",
-  colorScheme: "light",
   width: "device-width",
   initialScale: 1,
-};
-
-const structuredData = {
-  "@context": "https://schema.org",
-  "@type": "ProfessionalService",
-  "@id": `${site.url}/#organization`,
-  name: site.name,
-  description: site.description,
-  url: site.url,
-  email: site.email,
-  telephone: site.phoneHref,
-  priceRange: "S/ 1,200 – S/ 10,000",
-  image: `${site.url}/opengraph-image.png`,
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: "Calle Pevas 245",
-    addressLocality: "Iquitos",
-    addressRegion: "Loreto",
-    addressCountry: "PE",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: site.coordinates.lat,
-    longitude: site.coordinates.lng,
-  },
-  areaServed: [
-    { "@type": "City", name: "Iquitos" },
-    { "@type": "AdministrativeArea", name: "Loreto" },
-    { "@type": "Country", name: "Perú" },
+  themeColor: [
+    { media: "(prefers-color-scheme: dark)", color: "#090d0b" },
+    { media: "(prefers-color-scheme: light)", color: "#f4f8f5" },
   ],
-  founder: {
-    "@type": "Organization",
-    name: "Facultad de Ingeniería de Sistemas e Informática — UNAP",
-  },
-  sameAs: site.social.map((social) => social.href),
-  knowsAbout: [
-    "Desarrollo web",
-    "Aplicaciones móviles",
-    "Next.js",
-    "React Native",
-    "SEO local",
-    "Comercio electrónico",
-  ],
-  makesOffer: [
-    {
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: "Diseño y desarrollo de sitios web" },
-    },
-    {
-      "@type": "Offer",
-      itemOffered: { "@type": "Service", name: "Desarrollo de aplicaciones móviles" },
-    },
-  ],
+  colorScheme: "dark light",
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{ children: React.ReactNode }>) {
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
   return (
-    <html
-      lang="es-PE"
-      data-scroll-behavior="smooth"
-      className={`${displayFont.variable} ${bodyFont.variable}`}
-    >
-      <body>
-        <AmbientTexture />
-        <div className="site-shell">
-          <a className="skip-link" href="#contenido">
-            Saltar al contenido principal
-          </a>
-          <SiteHeader />
-          <main id="contenido">{children}</main>
-          <SiteFooter />
-        </div>
+    <html lang="es" suppressHydrationWarning>
+      <head>
         <script
-          type="application/ld+json"
-          // Datos controlados por nosotros: no hay entrada de usuario.
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
+          id="webcity-theme-init"
+          dangerouslySetInnerHTML={{ __html: themeInitScript }}
         />
-        <noscript>
-          <style>{`.reveal{opacity:1!important;transform:none!important}`}</style>
-        </noscript>
+      </head>
+      <body className="font-sans">
+        <a
+          href="#contenido"
+          className="sr-only z-[120] rounded-full bg-mint px-5 py-3 text-[15px] font-semibold text-[#04110a] focus:not-sr-only focus:fixed focus:left-4 focus:top-4"
+        >
+          Saltar al contenido
+        </a>
+
+        <div className="page-bg" aria-hidden="true">
+          <div className="orb orb-one" />
+          <div className="orb orb-two" />
+        </div>
+
+        <ThemeProvider>
+          <QuoteProvider>
+            <ScrollProgress />
+            <Navbar />
+            <main id="contenido" tabIndex={-1} className="outline-none">{children}</main>
+            <Footer />
+          </QuoteProvider>
+        </ThemeProvider>
+
+        <span className="sr-only">
+          {siteConfig.name} — {siteConfig.tagline}
+        </span>
       </body>
     </html>
   );
