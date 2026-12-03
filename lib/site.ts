@@ -33,8 +33,8 @@ export const siteConfig = {
   description:
     "Convertimos procesos manuales en aplicaciones simples y sitios web de alto rendimiento para negocios que quieren crecer.",
   email: "hola@webcity.dev",
-  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "51900000000",
-  whatsappDisplay: "+51 900 000 000",
+  whatsappNumber: process.env.NEXT_PUBLIC_WHATSAPP_NUMBER ?? "51906706735",
+  whatsappDisplay: "+51 906 706 735",
   location: "Perú · Proyectos remotos",
   availability: "Agenda abierta para nuevos proyectos",
 };
